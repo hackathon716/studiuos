@@ -3,35 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnThru Pro | Premium Student Dashboard</title>
+    <title>LearnThru | Premium Dark Dashboard</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 
     <style>
         :root {
-            --bg-dark: #0F172A;
-            --bg-card: #1E293B;
-            --text-main: #F8FAFC;
+            --bg-body: #0B0F1A;
+            --bg-card: #161B2B;
+            --bg-sidebar: #111625;
+            --text-main: #FFFFFF;
             --text-muted: #94A3B8;
             --primary: #6366F1;
-            --primary-glow: rgba(99, 102, 241, 0.3);
+            --accent-purple: #8B5CF6;
+            --accent-pink: #EC4899;
             --accent-emerald: #10B981;
-            --radius-lg: 20px;
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --border: rgba(255, 255, 255, 0.08);
+            --radius-xl: 24px;
+            --radius-md: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-body);
             color: var(--text-main);
             height: 100vh;
             overflow: hidden;
-            line-height: 1.6;
         }
+
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; color: inherit; }
 
         /* --- LAYOUT --- */
         .dashboard-container {
@@ -42,293 +49,418 @@
 
         /* --- SIDEBAR --- */
         .sidebar {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(10px);
+            background: var(--bg-sidebar);
             padding: 2rem 1.5rem;
-            border-right: 1px solid rgba(255,255,255,0.05);
             display: flex;
             flex-direction: column;
+            border-right: 1px solid var(--border);
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 12px;
+            font-weight: 700;
+            font-size: 1.4rem;
             margin-bottom: 3rem;
-            background: linear-gradient(to right, #818CF8, #C084FC);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--primary);
         }
 
         .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 14px 18px;
-            border-radius: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
             color: var(--text-muted);
             transition: var(--transition);
-            margin-bottom: 8px;
-            cursor: pointer;
+            margin-bottom: 5px;
         }
 
         .nav-link:hover, .nav-link.active {
-            background: rgba(255,255,255,0.05);
+            background: rgba(99, 102, 241, 0.1);
             color: var(--text-main);
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
         }
 
-        .nav-link.active i { color: var(--primary); }
+        .nav-link.active { color: var(--primary); font-weight: 600; }
 
-        /* --- MAIN CONTENT & VIEWS --- */
+        /* --- MAIN CONTENT --- */
         .main-content {
             padding: 2rem;
             overflow-y: auto;
-            position: relative;
+            scrollbar-width: none;
         }
+        .main-content::-webkit-scrollbar { display: none; }
 
-        .view-section {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
+        .view-section { display: none; animation: slideUp 0.4s ease-out; }
         .view-section.active { display: block; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- CARDS & UI --- */
-        .banner {
-            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: var(--radius-lg);
-            padding: 2.5rem;
-            margin-bottom: 2rem;
+        /* --- HEADER --- */
+        .top-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 2rem;
         }
 
-        .btn-premium {
+        .search-bar {
+            background: var(--bg-card);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 350px;
+            border: 1px solid var(--border);
+        }
+
+        .search-bar input {
+            background: none; border: none; outline: none; color: white; width: 100%;
+        }
+
+        /* --- BANNER --- */
+        .banner {
+            background: linear-gradient(135deg, #1E293B 0%, #111827 100%);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
             background: var(--primary);
             color: white;
-            padding: 12px 28px;
+            padding: 12px 24px;
             border-radius: 30px;
-            border: none;
             font-weight: 600;
-            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
             transition: var(--transition);
-            box-shadow: 0 10px 20px var(--primary-glow);
         }
 
-        .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 15px 30px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        /* --- GRID & CARDS --- */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
 
         .class-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
+            border-radius: var(--radius-md);
             padding: 1.5rem;
-            border: 1px solid rgba(255,255,255,0.05);
-            cursor: pointer;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             transition: var(--transition);
-        }
-
-        .class-card:hover {
-            transform: scale(1.02);
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.05);
-        }
-
-        /* --- PROFILE MODAL --- */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(8px);
-            display: none;
-            z-index: 1000;
-            place-items: center;
-        }
-
-        .profile-modal {
-            background: var(--bg-card);
-            width: 450px;
-            padding: 2.5rem;
-            border-radius: 24px;
-            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
             position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .input-group { margin-bottom: 1.5rem; }
-        .input-group label { display: block; color: var(--text-muted); margin-bottom: 8px; font-size: 0.9rem; }
-        .input-group input {
-            width: 100%;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 12px;
-            border-radius: 10px;
-            color: white;
-            outline: none;
+        .class-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
+
+        .card-1 { background: linear-gradient(135deg, #312E81 0%, #1E1B4B 100%); }
+        .card-2 { background: linear-gradient(135deg, #4C1D95 0%, #2E1065 100%); }
+        .card-3 { background: linear-gradient(135deg, #831843 0%, #500724 100%); }
+
+        .avatar-group img {
+            width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--bg-card); margin-left: -10px;
         }
+
+        /* --- TABLE --- */
+        .table-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: var(--text-muted); font-size: 0.8rem; padding-bottom: 1rem; }
+        td { padding: 1.2rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        
+        .status-badge {
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+        }
+        .status-done { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+        .status-pending { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
 
         /* --- RIGHT SIDEBAR --- */
         .right-sidebar {
-            background: rgba(15, 23, 42, 0.5);
-            padding: 2rem;
-            border-left: 1px solid rgba(255,255,255,0.05);
+            background: var(--bg-sidebar);
+            padding: 2rem 1.5rem;
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
         }
 
-        .profile-img {
-            width: 100px; height: 100px;
-            border-radius: 50%;
-            border: 3px solid var(--primary);
-            padding: 5px;
-            object-fit: cover;
+        .profile-card { text-align: center; margin-bottom: 2rem; }
+        .profile-img-wrapper {
+            width: 90px; height: 90px; margin: 0 auto 1rem; position: relative;
+        }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        
+        /* --- CALENDAR --- */
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+        .cal-date { padding: 8px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
+        .cal-date.active { background: var(--primary); color: white; }
+        .cal-date.muted { color: #334155; }
+
+        /* --- REMINDERS --- */
+        .reminder-item { display: flex; gap: 12px; margin-bottom: 1rem; }
+        .reminder-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+        .icon-blue { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            display: none; place-items: center; z-index: 1000;
+        }
+        .modal {
+            background: var(--bg-card); width: 400px; padding: 2rem; border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+        }
+        .modal input {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border); border-radius: 10px; color: white; margin: 10px 0 20px;
         }
     </style>
 </head>
 <body>
 
     <div class="dashboard-container">
+        
         <aside class="sidebar">
-            <div class="logo"><i class="ri-flashlight-fill"></i> LearnThru</div>
-            <nav>
-                <div class="nav-link active" onclick="showView('dashboard')"><i class="ri-dashboard-line"></i> Dashboard</div>
-                <div class="nav-link" onclick="showView('classroom')"><i class="ri-video-chat-line"></i> Classroom</div>
-                <div class="nav-link" onclick="showView('live')"><i class="ri-live-line"></i> Live Lessons</div>
-                <div class="nav-link" onclick="showView('recorded')"><i class="ri-film-line"></i> Recorded</div>
-                <div class="nav-link" onclick="showView('library')"><i class="ri-folder-music-line"></i> Library</div>
+            <div class="logo">
+                <i class="ri-book-open-fill"></i> <span>LearnThru</span>
+            </div>
+            <nav class="nav-menu">
+                <button onclick="showSection('dashboard')" class="nav-link active" id="btn-dashboard"><i class="ri-dashboard-line"></i> <span>Dashboard</span></button>
+                <button onclick="showSection('classroom')" class="nav-link" id="btn-classroom"><i class="ri-video-chat-line"></i> <span>Classroom</span></button>
+                <button onclick="showSection('live')" class="nav-link" id="btn-live"><i class="ri-live-line"></i> <span>Live Lessons</span></button>
+                <button onclick="showSection('recorded')" class="nav-link" id="btn-recorded"><i class="ri-film-line"></i> <span>Recorded</span></button>
+                <button onclick="showSection('library')" class="nav-link" id="btn-library"><i class="ri-folder-music-line"></i> <span>Library</span></button>
             </nav>
+
+            <div style="margin-top: auto; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 16px; text-align: center;">
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Need help?</p>
+                <button style="font-weight: 600; font-size: 0.85rem; margin-top: 5px;">Support Center</button>
+            </div>
         </aside>
 
         <main class="main-content">
-            <section id="dashboard" class="view-section active">
-                <div class="banner">
-                    <div>
-                        <h1 id="welcomeTitle">Welcome back, Stella! 🌌</h1>
-                        <p style="color: var(--text-muted); margin: 10px 0 20px;">Ready to dive back into Advanced Grammar?</p>
-                        <button class="btn-premium" onclick="resumeLearning()">Resume Learning</button>
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="ri-search-line" style="color: var(--text-muted);"></i>
+                    <input type="text" placeholder="Search for classes...">
+                </div>
+                <div class="date-display" id="currentDate" style="color: var(--text-muted); font-size: 0.9rem;"></div>
+            </header>
+
+            <div id="dashboard" class="view-section active">
+                <section class="banner">
+                    <div class="banner-text">
+                        <h2 id="welcomeText">Welcome back, Stella! 👋</h2>
+                        <p style="color: var(--text-muted); margin: 10px 0 20px;">You have 2 classes pending today. "Education is the passport to the future."</p>
+                        <button class="btn-primary" onclick="resumeLearning()">Resume Learning</button>
+                    </div>
+                    <div class="banner-img">
+                        <svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="var(--primary)" fill-opacity="0.2"/><path d="M30 50 L45 65 L70 35" stroke="var(--primary)" stroke-width="8" fill="none"/></svg>
+                    </div>
+                </section>
+
+                <div class="section-header" style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
+                    <h3>My Classes</h3>
+                    <span style="color:var(--text-muted); cursor:pointer;">View All</span>
+                </div>
+
+                <div class="classes-grid">
+                    <div class="class-card card-1" onclick="openCourse('English Grammar')">
+                        <div>
+                            <span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:8px; font-size:0.7rem;">12 Lessons</span>
+                            <h3 style="margin-top:10px;">English - Unit III</h3>
+                            <p style="font-size:0.8rem; opacity:0.8;">Advanced Grammar</p>
+                        </div>
+                        <div class="avatar-group"><img src="https://i.pravatar.cc/100?img=1"><img src="https://i.pravatar.cc/100?img=2"></div>
+                    </div>
+                    <div class="class-card card-2" onclick="openCourse('Spanish Basics')">
+                        <div>
+                            <span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:8px; font-size:0.7rem;">8 Lessons</span>
+                            <h3 style="margin-top:10px;">Spanish - Unit I</h3>
+                            <p style="font-size:0.8rem; opacity:0.8;">Speaking Basics</p>
+                        </div>
+                        <div class="avatar-group"><img src="https://i.pravatar.cc/100?img=5"><img src="https://i.pravatar.cc/100?img=8"></div>
+                    </div>
+                    <div class="class-card card-3" onclick="openCourse('Literature')">
+                        <div>
+                            <span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:8px; font-size:0.7rem;">5 Lessons</span>
+                            <h3 style="margin-top:10px;">Literature</h3>
+                            <p style="font-size:0.8rem; opacity:0.8;">Poetry & Prose</p>
+                        </div>
+                        <div class="avatar-group"><img src="https://i.pravatar.cc/100?img=9"><img src="https://i.pravatar.cc/100?img=10"></div>
                     </div>
                 </div>
 
-                <h3 style="margin-bottom: 20px;">Current Courses</h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div class="class-card" onclick="openCourse('English Unit III')">
-                        <h4>English - Unit III</h4>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;">85% Complete</p>
+                <h3>Schedule</h3>
+                <div class="table-container" style="margin-top:1rem;">
+                    <table>
+                        <thead>
+                            <tr><th>Class Name</th><th>Teacher</th><th>Date</th><th>Status</th><th>Material</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>English - Vocab</b></td><td>Bernard Carr</td><td>12.07.2023</td><td><span class="status-badge status-done">Done</span></td><td><button style="color:var(--primary)">Download</button></td></tr>
+                            <tr><td><b>Spanish - A1</b></td><td>Henry Poole</td><td>15.07.2023</td><td><span class="status-badge status-pending">Pending</span></td><td><span style="color:var(--text-muted)">Locked</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="classroom" class="view-section">
+                <h2>Virtual Classroom</h2>
+                <div style="height: 400px; background: #000; border-radius: 20px; margin-top: 20px; display: grid; place-items: center; border: 1px solid var(--primary);">
+                    <div style="text-align: center;">
+                        <i class="ri-vidicon-line" style="font-size: 3rem; color: var(--primary);"></i>
+                        <p style="margin-top: 10px;">No active class. Resume a lesson from the dashboard to start.</p>
                     </div>
-                    <div class="class-card" onclick="openCourse('Spanish A1')">
-                        <h4>Spanish - Unit I</h4>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;">12% Complete</p>
+                </div>
+            </div>
+
+            <div id="live" class="view-section">
+                <h2>Live Lessons</h2>
+                <div class="table-container" style="margin-top: 20px;">
+                    <div style="display: flex; gap: 20px; align-items: center; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 12px;">
+                        <div style="color: var(--accent-emerald); font-weight: 700;">LIVE</div>
+                        <div><b>Modern Physics: Quantum Theory</b> - Prof. Alan Watts</div>
+                        <button class="btn-primary" style="margin-left: auto; padding: 8px 16px;">Join Stream</button>
                     </div>
                 </div>
-            </section>
+            </div>
 
-            <section id="classroom" class="view-section">
-                <h2>Interactive Classroom</h2>
-                <div style="height: 300px; background: #000; border-radius: 20px; margin-top: 20px; display: grid; place-items: center;">
-                    <p>No active session. Check Live Lessons for schedule.</p>
+            <div id="recorded" class="view-section">
+                <h2>Recorded Lessons</h2>
+                <div class="classes-grid" style="margin-top: 20px;">
+                    <div class="class-card card-1"><h4>Algebra Basics</h4><p>Recorded 2 days ago</p></div>
+                    <div class="class-card card-2"><h4>World War II</h4><p>Recorded 1 week ago</p></div>
                 </div>
-            </section>
+            </div>
 
-            <section id="live" class="view-section">
-                <h2>Live Lessons Today</h2>
-                <div class="class-card" style="margin-top: 20px;">
-                    <span style="color: var(--accent-emerald)">● LIVE NOW</span>
-                    <h4>History of Modern Arts</h4>
-                    <button class="btn-premium" style="margin-top: 10px; padding: 8px 16px;">Join Now</button>
+            <div id="library" class="view-section">
+                <h2>Library Resources</h2>
+                <div class="table-container" style="margin-top: 20px;">
+                    <p>Access all your textbooks, PDFs, and audio materials here.</p>
                 </div>
-            </section>
-
-            <section id="library" class="view-section">
-                <h2>Your Resource Library</h2>
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px;">
-                    <div class="class-card">PDF: Grammar Guide</div>
-                    <div class="class-card">Audio: Spanish Verbs</div>
-                    <div class="class-card">Cheat Sheet: Calculus</div>
-                </div>
-            </section>
-
-            <section id="recorded" class="view-section">
-                <h2>Recorded Sessions</h2>
-                <p style="color: var(--text-muted)">Watch past lessons anytime.</p>
-            </section>
+            </div>
         </main>
 
         <aside class="right-sidebar">
-            <div style="text-align: center;">
-                <img src="https://i.pravatar.cc/150?img=32" class="profile-img" id="sidebarAvatar">
-                <h3 id="sidebarName" style="margin-top: 15px;">Stella Walton</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Grade 12 Student</p>
-                <button class="btn-premium" style="background: transparent; border: 1px solid var(--primary);" onclick="toggleProfileModal()">Edit Profile</button>
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Profile" class="profile-img" id="displayAvatar">
+                </div>
+                <h3 id="displayName">Stella Walton</h3>
+                <p id="displayRole" style="color: var(--text-muted); font-size: 0.85rem;">Student • Grade 12</p>
+                <button class="btn-primary" style="background: transparent; border: 1px solid var(--border); margin-top: 15px; width: 100%; box-shadow: none;" onclick="openEditProfile()">Edit Profile</button>
+            </div>
+
+            <div class="calendar-widget">
+                <h4 style="margin-bottom: 1rem;">December 2023</h4>
+                <div class="cal-grid" id="calendar">
+                    <div class="cal-date muted">28</div><div class="cal-date muted">29</div>
+                    <div class="cal-date">1</div><div class="cal-date">2</div><div class="cal-date">3</div>
+                    <div class="cal-date">4</div><div class="cal-date">5</div><div class="cal-date">6</div>
+                    <div class="cal-date">7</div><div class="cal-date active">8</div><div class="cal-date">9</div>
+                    <div class="cal-date">10</div><div class="cal-date">11</div><div class="cal-date">12</div>
+                </div>
+            </div>
+
+            <div class="reminders" style="margin-top: 2rem;">
+                <h4 style="margin-bottom: 1rem;">Reminders</h4>
+                <div class="reminder-item">
+                    <div class="reminder-icon icon-blue"><i class="ri-notification-3-line"></i></div>
+                    <div><h5 style="font-size: 0.85rem;">Eng - Vocab Test</h5><p style="font-size: 0.75rem; color: var(--text-muted);">24 Dec 2023</p></div>
+                </div>
+                <div class="reminder-item">
+                    <div class="reminder-icon icon-blue" style="color:var(--accent-purple)"><i class="ri-message-3-line"></i></div>
+                    <div><h5 style="font-size: 0.85rem;">Spanish - Essay</h5><p style="font-size: 0.75rem; color: var(--text-muted);">28 Dec 2023</p></div>
+                </div>
             </div>
         </aside>
     </div>
 
-    <div class="modal-overlay" id="profileModal">
-        <div class="profile-modal">
-            <h2 style="margin-bottom: 20px;">Edit Profile</h2>
-            <div class="input-group">
-                <label>Full Name</label>
-                <input type="text" id="editName" value="Stella Walton">
-            </div>
-            <div class="input-group">
-                <label>Grade/Year</label>
-                <input type="text" id="editGrade" value="Grade 12">
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button class="btn-premium" onclick="saveProfile()">Save Changes</button>
-                <button class="btn-premium" style="background: rgba(255,255,255,0.1);" onclick="toggleProfileModal()">Cancel</button>
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3>Edit Profile</h3>
+            <label style="font-size: 0.8rem; color: var(--text-muted);">Full Name</label>
+            <input type="text" id="inputName" value="Stella Walton">
+            <label style="font-size: 0.8rem; color: var(--text-muted);">Role/Grade</label>
+            <input type="text" id="inputRole" value="Student • Grade 12">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-primary" onclick="saveProfile()">Save</button>
+                <button class="btn-primary" style="background: rgba(255,255,255,0.05); box-shadow: none;" onclick="closeEditProfile()">Cancel</button>
             </div>
         </div>
     </div>
 
     <script>
-        // NAVIGATION SYSTEM
-        function showView(viewId) {
-            // Update Nav Links
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if(link.innerText.toLowerCase().includes(viewId)) link.classList.add('active');
-            });
+        // 1. Dynamic Date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
 
-            // Update Section
-            document.querySelectorAll('.view-section').forEach(section => {
-                section.classList.remove('active');
-            });
-            document.getElementById(viewId).classList.add('active');
+        // 2. Navigation System (SPA)
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            // Remove active class from buttons
+            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+            
+            // Show target
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('btn-' + sectionId).classList.add('active');
         }
 
-        // PROFILE LOGIC
-        function toggleProfileModal() {
-            const modal = document.getElementById('profileModal');
-            modal.style.display = (modal.style.display === 'grid') ? 'none' : 'grid';
+        // 3. Resume Learning & Course Clicks
+        function resumeLearning() {
+            alert("🚀 Resuming your last session: Advanced Grammar...");
+            showSection('classroom');
         }
+
+        function openCourse(name) {
+            alert("📂 Opening Course Module: " + name);
+        }
+
+        // 4. Profile Edit System
+        function openEditProfile() { document.getElementById('editModal').style.display = 'grid'; }
+        function closeEditProfile() { document.getElementById('editModal').style.display = 'none'; }
 
         function saveProfile() {
-            const newName = document.getElementById('editName').value;
-            document.getElementById('sidebarName').innerText = newName;
-            document.getElementById('welcomeTitle').innerText = `Welcome back, ${newName.split(' ')[0]}! 🌌`;
-            toggleProfileModal();
-            alert("Profile Updated Successfully!");
+            const name = document.getElementById('inputName').value;
+            const role = document.getElementById('inputRole').value;
+            
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('displayRole').innerText = role;
+            document.getElementById('welcomeText').innerText = `Welcome back, ${name.split(' ')[0]}! 👋`;
+            
+            closeEditProfile();
         }
 
-        // INTERACTION LOGIC
-        function resumeLearning() {
-            alert("Initializing class: English Unit III. Connecting to servers...");
-            showView('classroom');
-        }
-
-        function openCourse(courseName) {
-            alert(`Opening Course: ${courseName}\nFetching module progress...`);
-        }
-
-        // INITIALIZE
-        document.getElementById('profileModal').addEventListener('click', function(e) {
-            if(e.target === this) toggleProfileModal();
+        // 5. Calendar Selection
+        document.querySelectorAll('.cal-date').forEach(date => {
+            date.addEventListener('click', function() {
+                document.querySelectorAll('.cal-date').forEach(d => d.classList.remove('active'));
+                this.classList.add('active');
+            });
         });
     </script>
 </body>
